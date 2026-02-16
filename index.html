@@ -44,6 +44,8 @@
 
     <!-- Local stylesheet (keeps custom styles and comments) -->
     <link rel="stylesheet" href="style.css" />
+    <!-- JavaScript for RTL and language detection -->
+    <script src="script.js" defer></script>
   </head>
   <body>
 
@@ -69,6 +71,19 @@
       </div>
     </header>
 
+    <!-- Language selector for RTL demo
+         Allows users to switch between English (LTR) and Arabic (RTL) -->
+    <div class="language-selector bg-light py-2 px-3">
+      <label for="lang-selector" class="me-2 fw-500">Language:</label>
+      <select id="lang-selector" class="form-select d-inline-block" style="width: auto;" aria-label="Select page language">
+        <option value="en">English</option>
+        <option value="ar">العربية (Arabic)</option>
+      </select>
+    </div>
+
+    <!-- Main landmark: Helps screen readers identify the primary content region -->
+    <main id="main-content">
+
     <!-- Timeline section
          - Uses Bootstrap's grid (`row` + `col-`) for responsive layout
          - The `.timeline-row` becomes horizontally scrollable on smaller screens
@@ -80,7 +95,7 @@
         <div class="row timeline-row flex-nowrap overflow-auto gx-4">
 
           <!-- Card 1: 1968 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/1.jpg" class="card-img-top" alt="Intel Founded" />
               <div class="card-body">
@@ -94,13 +109,13 @@
                 </p>
               </div>
               <div class="card-footer bg-transparent border-0">
-                <button class="btn btn-primary btn-learn">Learn More</button>
+                <button for="flip-toggle" class="btn btn-primary btn-learn">Learn More</button>
               </div>
             </div>
           </article>
 
           <!-- Card 2: 1971 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/2.jpg" class="card-img-top" alt="First Microprocessor" />
               <div class="card-body">
@@ -120,7 +135,7 @@
           </article>
 
           <!-- Card 3: 1978 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/3.jpg" class="card-img-top" alt="8086 Processor" />
               <div class="card-body">
@@ -138,7 +153,7 @@
           </article>
 
           <!-- Card 4: 1985 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/4.jpg" class="card-img-top" alt="386 Processor" />
               <div class="card-body">
@@ -156,7 +171,7 @@
           </article>
 
           <!-- Card 5: 2006 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/img 6.jpg" class="card-img-top" alt="Peak GHG Emissions" />
               <div class="card-body">
@@ -174,7 +189,7 @@
           </article>
 
           <!-- Card 6: 2020 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/img 7.jpg" class="card-img-top" alt="RISE Strategy" />
               <div class="card-body">
@@ -192,7 +207,7 @@
           </article>
 
           <!-- Card 7: 2022 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/img 8.jpg" class="card-img-top" alt="Net-Zero By 2040" />
               <div class="card-body">
@@ -210,7 +225,7 @@
           </article>
 
           <!-- Card 8: 2023 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/img 9.jpeg" class="card-img-top" alt="Renewable Electricity" />
               <div class="card-body">
@@ -228,7 +243,7 @@
           </article>
 
           <!-- Card 9: 2024 -->
-          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+          <article class="col-12 col-md-6 col-lg-4 mb-4 timeline-card">
             <div class="card h-100">
               <img src="img/img 10.jpeg" class="card-img-top" alt="Sustainability Summit" />
               <div class="card-body">
@@ -251,6 +266,137 @@
         <p class="text-center mt-4 text-muted small">Scroll to view timeline — hover or tap cards to learn more.</p>
       </div>
     </section>
+
+    <!-- Subscription Form Section
+         Accessible form with proper labels, ARIA attributes, and color contrast.
+         Supports RTL layout automatically via Bootstrap and custom CSS. -->
+    <section class="subscription-section py-5">
+      <div class="container">
+        <div class="subscription-container">
+          <!-- Form heading with icon -->
+          <h2 class="subscription-title mb-4">
+            <i class="bi bi-envelope-heart-fill me-2" aria-hidden="true"></i>
+            Stay Updated on Sustainability
+          </h2>
+
+          <!-- Descriptive subtitle -->
+          <p class="subscription-subtitle mb-4">
+            Subscribe to receive the latest updates, insights, and news about Intel's sustainability initiatives.
+          </p>
+
+          <!-- Accessible subscription form -->
+          <form class="subscription-form" aria-label="Subscribe to sustainability updates">
+            <fieldset>
+              <legend class="visually-hidden">Subscription Form</legend>
+
+              <!-- Email input with proper label -->
+              <div class="form-group mb-3">
+                <label for="email-input" class="form-label">
+                  Email Address <span class="text-danger" aria-label="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email-input"
+                  name="email"
+                  placeholder="your.email@example.com"
+                  required
+                  aria-required="true"
+                  aria-describedby="email-help"
+                />
+                <small id="email-help" class="form-text text-muted d-block mt-2">
+                  We'll never share your email with anyone else.
+                </small>
+              </div>
+
+              <!-- Checkbox for frequency preference -->
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="monthly-checkbox"
+                  name="frequency"
+                  value="monthly"
+                  checked
+                />
+                <label class="form-check-label" for="monthly-checkbox">
+                  Send me updates monthly
+                </label>
+              </div>
+
+              <!-- Submit button with clear text -->
+              <button
+                type="submit"
+                class="btn btn-subscribe"
+                aria-label="Subscribe to sustainability updates email list"
+              >
+                Subscribe Now
+              </button>
+
+              <!-- Success message (hidden by default, shown via JavaScript) -->
+              <div
+                id="success-message"
+                class="alert alert-success mt-3 d-none"
+                role="alert"
+                aria-live="polite"
+              >
+                <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
+                Thank you! Check your email to confirm your subscription.
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    </main><!-- End of main landmark -->
+
+    <!-- Footer
+         Simple footer with links and copyright information.
+         Maintains Intel branding and supports RTL layout. -->
+    <footer class="footer py-4 mt-5">
+      <div class="container">
+        <div class="row">
+          <!-- Footer branding/info column -->
+          <div class="col-md-6 mb-3 mb-md-0">
+            <p class="footer-brand mb-2">
+              <strong>Intel Sustainability</strong>
+            </p>
+            <p class="footer-text">
+              Committed to driving innovation and sustainability through technology
+              for a better future.
+            </p>
+          </div>
+
+          <!-- Footer links column -->
+          <div class="col-md-6">
+            <p class="footer-label mb-2">
+              <strong>Quick Links</strong>
+            </p>
+            <ul class="footer-links">
+              <li>
+                <a href="#about" aria-label="Learn more about Intel sustainability">About Us</a>
+              </li>
+              <li>
+                <a href="#contact" aria-label="Contact Intel sustainability team">Contact</a>
+              </li>
+              <li>
+                <a href="#privacy" aria-label="View privacy policy">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#terms" aria-label="View terms of service">Terms of Service</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer divider and copyright -->
+        <hr class="footer-divider my-4" />
+        <p class="footer-copyright text-center small">
+          &copy; 2024 Intel Corporation. All rights reserved.
+        </p>
+      </div>
+    </footer>
 
   </body>
 </html>

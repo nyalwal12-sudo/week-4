@@ -116,4 +116,79 @@ html[dir="rtl"] .bi { margin-left: .5rem; margin-right: 0; }
 /* Small utility: center the small explanatory paragraph */
 p.text-center { margin-top: 1rem; }
 
+/* Language selector styling */
+.language-selector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 0.95rem;
+}
+
+.language-selector .form-select {
+  max-width: 200px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  border: 2px solid #0071c5;
+}
+
+/* Main landmark (semantic marker, no specific styling needed) */
+main {
+  /* This is primarily a semantic element for screen readers */
+}
+
+/* Footer styling
+   - Improved contrast with darker background and light text
+   - Better visual hierarchy and readability */
+footer.footer {
+  background: linear-gradient(135deg, #1a3a52 0%, #0f2437 100%);
+  color: #e8f0f7;
+}
+
+.footer-brand {
+  color: #ffffff;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-text {
+  color: #c8d8e4;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-label {
+  color: #ffffff;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: #a8c5d8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-copyright {
+  color: #a8c5d8;
+}
 
