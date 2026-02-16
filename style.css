@@ -1,0 +1,163 @@
+/* Style the header with blue gradient background */
+header {
+  background: linear-gradient(135deg, #0071c5 0%, #0a47a1 100%);
+  /* Add padding for spacing inside the background */
+  padding: 40px 20px;
+  /* Center the content */
+  text-align: center;
+}
+
+/* Style the Intel logo */
+header img {
+  /* Set a maximum width so the logo fits nicely on the screen */
+  max-width: 100px;
+  /* Keep the image's original aspect ratio when resizing */
+  height: auto;
+  /* Add some space below the logo */
+  margin-bottom: 20px;
+  /* Add a thin light blue divider below the logo */
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Style the heading text to be white for contrast with blue background */
+header h1 {
+  color: white;
+  margin: 20px 0;
+  /* Make the heading much larger than the subheading */
+  font-size: 48px;
+}
+
+/* Style the paragraph text to be white for contrast with blue background */
+header p {
+  color: white;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+/* Style the timeline cards section */
+section {
+  /* Create a flexible layout for cards */
+  display: flex;
+  /* Keep cards on one line and allow horizontal scrolling */
+  flex-wrap: nowrap;
+  /* Enable horizontal scrolling */
+  overflow-x: auto;
+  /* Hide vertical scrollbar */
+  overflow-y: hidden;
+  /* Hide scrollbar in Firefox */
+  scrollbar-width: none;
+  /* Add spacing around and within the section */
+  padding: 80px 20px;
+  gap: 20px;
+}
+
+/* Style individual timeline cards */
+section div {
+  /* Each card takes up a fixed width */
+  width: 280px;
+  /* Prevent cards from shrinking */
+  flex-shrink: 0;
+  /* Add padding inside the card */
+  padding: 20px;
+  /* Light background color for the card */
+  background-color: #f5f5f5;
+  /* Add rounded corners */
+  border-radius: 8px;
+  /* Add a subtle shadow for depth */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  /* Add a transition effect for smooth hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Add hover effect to cards */
+section div:hover {
+  /* Lift the card slightly on hover */
+  transform: translateY(-5px);
+  /* Enhance the shadow on hover */
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+/* Style the hidden description text in cards */
+section div p {
+  /* Initially hide the description text */
+  display: none;
+  /* Add spacing above the description */
+  margin-top: 10px;
+}
+
+/* Show the description text when the card is hovered */
+section div:hover p {
+  /* Display the description text on hover */
+  display: block;
+}
+
+/* Style the year heading in timeline cards */
+section h2 {
+  /* Make the year large and prominent */
+  font-size: 32px;
+  /* Intel blue color for the year */
+  color: #0071c5;
+  /* Remove default margin */
+  margin: 0 0 10px 0;
+}
+
+/* Style the event title in timeline cards */
+section h3 {
+  /* Make it smaller than the year */
+  font-size: 18px;
+  /* Dark gray color */
+  color: #333;
+  /* Add spacing */
+  margin: 10px 0;
+}
+
+/* Style the description text in timeline cards */
+section p {
+  /* Dark gray color for readability */
+  color: #666;
+  /* Adjust line spacing for better readability */
+  line-height: 1.5;
+  /* Remove default margin */
+  margin: 0;
+}
+
+/* Style images in timeline cards */
+section img {
+  /* Make images responsive - fill the card width */
+  width: 100%;
+  /* Keep the image's aspect ratio */
+  height: auto;
+  /* Add rounded corners to match the card style */
+  border-radius: 6px;
+  /* Add spacing below the image */
+  margin-bottom: 15px;
+  /* Make the image a block element */
+  display: block;
+}
+
+
+p {
+  /* Center the text and limit its width for better readability */
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+  /* Use a slightly larger font size */
+  font-size: 18px;
+}
+
+/* Responsive design for smaller screens */
+@media screen and (max-width: 768px) {
+  section {
+    padding: 40px 10px;
+  }
+  section div {
+    width: 250px;
+  }
+  /* Style to stack cards vertically on small screens */
+  section {
+    flex-wrap: wrap;
+    justify-content: center;  
+  }
+}
+
