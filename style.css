@@ -1,163 +1,119 @@
 /* Style the header with blue gradient background */
+/*
+  style.css
+  - Clear, commented CSS for beginners that supports:
+    * Header styling
+    * Bootstrap-based card layout
+    * Horizontal scroll snapping that works in LTR and RTL
+    * Consistent 'Learn More' button styles
+*/
+
+/* -----------------------------
+   Header / hero styling
+   ----------------------------- */
 header {
+  /* Use a simple blue background matching Intel branding */
   background: linear-gradient(135deg, #0071c5 0%, #0a47a1 100%);
-  /* Add padding for spacing inside the background */
-  padding: 40px 20px;
-  /* Center the content */
-  text-align: center;
+  padding: 40px 20px; /* breathing room */
+  text-align: center; /* center headline and logo */
 }
 
-/* Style the Intel logo */
-header img {
-  /* Set a maximum width so the logo fits nicely on the screen */
-  max-width: 100px;
-  /* Keep the image's original aspect ratio when resizing */
+/* Small responsive logo in the header */
+.header-logo {
+  max-width: 120px; /* keeps logo small on big screens */
+  width: 20vmin;    /* responsive sizing */
   height: auto;
-  /* Add some space below the logo */
-  margin-bottom: 20px;
-  /* Add a thin light blue divider below the logo */
-  padding-bottom: 20px;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  display: inline-block;
 }
 
-/* Style the heading text to be white for contrast with blue background */
-header h1 {
-  color: white;
-  margin: 20px 0;
-  /* Make the heading much larger than the subheading */
-  font-size: 48px;
+/* Text color/size adjustments for the hero */
+header h1, header p, header .lead {
+  color: #fff;
 }
 
-/* Style the paragraph text to be white for contrast with blue background */
-header p {
-  color: white;
-  max-width: 600px;
-  margin: 0 auto;
+/* -----------------------------
+   Timeline scroll + grid mix
+   - We use Bootstrap's `row` and `col-` classes in HTML for responsive sizing.
+   - On small screens the `.timeline-row` will be horizontally scrollable
+     with `scroll-snap` so each card snaps into view.
+   - On larger screens columns behave like a normal grid (wrapping).
+   ----------------------------- */
+.timeline-row {
+  /* Make the row horizontally scrollable on small screens */
+  scroll-snap-type: x mandatory; /* enable scroll snapping */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  scrollbar-width: none; /* Firefox: hide scrollbar */
 }
 
+/* Hide native scrollbar for webkit browsers while still allowing scroll */
+.timeline-row::-webkit-scrollbar { display: none; }
 
-/* Style the timeline cards section */
-section {
-  /* Create a flexible layout for cards */
-  display: flex;
-  /* Keep cards on one line and allow horizontal scrolling */
-  flex-wrap: nowrap;
-  /* Enable horizontal scrolling */
-  overflow-x: auto;
-  /* Hide vertical scrollbar */
-  overflow-y: hidden;
-  /* Hide scrollbar in Firefox */
-  scrollbar-width: none;
-  /* Add spacing around and within the section */
-  padding: 80px 20px;
-  gap: 20px;
+/* Each card participates in snapping */
+.timeline-card {
+  scroll-snap-align: start; /* snap so card's start aligns with container edge */
+  display: flex; /* make card fill its column height */
 }
 
-/* Style individual timeline cards */
-section div {
-  /* Each card takes up a fixed width */
-  width: 280px;
-  /* Prevent cards from shrinking */
-  flex-shrink: 0;
-  /* Add padding inside the card */
-  padding: 20px;
-  /* Light background color for the card */
-  background-color: #f5f5f5;
-  /* Add rounded corners */
+/* Make the card look neat and add hover lift - use Bootstrap card base */
+.card {
   border-radius: 8px;
-  /* Add a subtle shadow for depth */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  /* Add a transition effect for smooth hover */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 18px rgba(13, 38, 59, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(13,38,59,0.12); }
 
-/* Add hover effect to cards */
-section div:hover {
-  /* Lift the card slightly on hover */
-  transform: translateY(-5px);
-  /* Enhance the shadow on hover */
-  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
-}
-/* Style the hidden description text in cards */
-section div p {
-  /* Initially hide the description text */
-  display: none;
-  /* Add spacing above the description */
-  margin-top: 10px;
-}
+/* Card images should be visually consistent */
+.card-img-top { border-top-left-radius: 8px; border-top-right-radius: 8px; height: auto; object-fit: cover; }
 
-/* Show the description text when the card is hovered */
-section div:hover p {
-  /* Display the description text on hover */
-  display: block;
-}
+/* Smaller text for timeline descriptions */
+.card-text { color: #6c757d; }
 
-/* Style the year heading in timeline cards */
-section h2 {
-  /* Make the year large and prominent */
-  font-size: 32px;
-  /* Intel blue color for the year */
-  color: #0071c5;
-  /* Remove default margin */
-  margin: 0 0 10px 0;
-}
-
-/* Style the event title in timeline cards */
-section h3 {
-  /* Make it smaller than the year */
-  font-size: 18px;
-  /* Dark gray color */
-  color: #333;
-  /* Add spacing */
-  margin: 10px 0;
-}
-
-/* Style the description text in timeline cards */
-section p {
-  /* Dark gray color for readability */
-  color: #666;
-  /* Adjust line spacing for better readability */
-  line-height: 1.5;
-  /* Remove default margin */
-  margin: 0;
-}
-
-/* Style images in timeline cards */
-section img {
-  /* Make images responsive - fill the card width */
-  width: 100%;
-  /* Keep the image's aspect ratio */
-  height: auto;
-  /* Add rounded corners to match the card style */
+/* -----------------------------
+   Learn More button: consistent styling across screen sizes
+   - Use Bootstrap's `.btn` base and add a simple custom touch.
+   ----------------------------- */
+.btn-learn {
+  --bs-btn-padding-y: .5rem;
+  --bs-btn-padding-x: .9rem;
+  --bs-btn-font-size: .95rem;
   border-radius: 6px;
-  /* Add spacing below the image */
-  margin-bottom: 15px;
-  /* Make the image a block element */
-  display: block;
 }
 
+/* Make sure the footer area stays minimal */
+.card-footer { display:flex; justify-content:flex-start; }
 
-p {
-  /* Center the text and limit its width for better readability */
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 40px auto;
-  /* Use a slightly larger font size */
-  font-size: 18px;
+/* -----------------------------
+   RTL support
+   - When page `dir` is `rtl`, we adapt snapping direction and small spacing
+   - Browsers handle reversed scroll direction automatically, but we add
+     a couple of helpful adjustments for layout and icon spacing.
+   ----------------------------- */
+html[dir="rtl"] .timeline-row { direction: rtl; }
+html[dir="rtl"] .timeline-card { scroll-snap-align: end; }
+html[dir="rtl"] .bi { margin-left: .5rem; margin-right: 0; }
+
+/* -----------------------------
+   Small-screen tweaks
+   - On very narrow screens we keep the horizontal scroll and slightly
+     reduce card widths so multiple cards don't crowd each other.
+   ----------------------------- */
+@media (max-width: 767.98px) {
+  .timeline-row { gap: 1rem; padding: 1rem 0; }
+  .timeline-card { min-width: 82%; } /* each card takes most of the viewport */
 }
 
-/* Responsive design for smaller screens */
-@media screen and (max-width: 768px) {
-  section {
-    padding: 40px 10px;
-  }
-  section div {
-    width: 250px;
-  }
-  /* Style to stack cards vertically on small screens */
-  section {
-    flex-wrap: wrap;
-    justify-content: center;  
-  }
+/* Medium screens: allow two cards to fit comfortably */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .timeline-card { min-width: 48%; }
 }
+
+/* Large screens: let Bootstrap's grid manage layout (wrapping columns) */
+@media (min-width: 992px) {
+  .timeline-row { scroll-snap-type: none; overflow: visible; }
+  .timeline-card { min-width: auto; }
+}
+
+/* Small utility: center the small explanatory paragraph */
+p.text-center { margin-top: 1rem; }
+
 

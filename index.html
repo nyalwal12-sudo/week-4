@@ -8,136 +8,249 @@
 </head>
 <body>
 
-  <!-- Header / Hero Section -->
-  <header>
-    <div>
-      <!-- Ask Copilot to teach you about `.svg`. 🙂 You'll need to resize the logo with CSS. -->
-      <img src="img/intel-header-logo.svg" alt="Intel Logo" />
-      <!-- Main Heading -->
-      <h1>
-        Sustainability Through the Ages
-      </h1>
+   <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
 
-      <!-- Subheading / Description -->
-      <p>
-        Explore Intel's journey through time, discovering how our commitment
-        to innovation has shaped a more sustainable future for technology 
-        and our planet.
-      </p>
-    </div>
-  </header>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
-  <!-- Timeline Cards Section -->
-  <section>
+<!--
+  index.html
+  Clean markup with Bootstrap grid, RTL adaption, scroll snapping,
+  icons in headings and consistent 'Learn More' buttons.
+  Comments explain structure so beginners can follow.
+-->
+<html lang="en" dir="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intel: Sustainability Through the Ages</title>
 
-    <!-- Card 1: 1968 -->
-    <div>
-      <h2>1968</h2>
-      <h3>Intel Founded</h3>
-      <img src="img/1.jpg" alt="Intel Founded" />
-      <p>
-        Robert Noyce and Gordon Moore rename the newly formed company 
-        NM Electronics to Intel Corporation, laying the foundation for 
-        decades of technological innovation.
-      </p>
-    </div>
+    <!-- Bootstrap CSS (grid + utility classes) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-    <!-- Card 2: 1971 -->
-    <div>
-      <h2>1971</h2>
-      <h3>First Microprocessor</h3>
-      <img src="img/2.jpg" alt="First Microprocessor" />
-      <p>
-        Intel debuts the 4004, the world's first commercial microprocessor, 
-        igniting the microprocessor revolution and propelling the future 
-        of computing devices.
-      </p>
-    </div>
+    <!-- Bootstrap Icons for small decorative icons in headings -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
 
-    <!-- Card 3: 1978 -->
-    <div>
-      <h2>1978</h2>
-      <h3>8086 Processor</h3>
-      <img src="img/3.jpg" alt="8086 Processor" />
-      <p>
-        Launch of the 8086 processor, establishing the x86 architecture 
-        that drives countless PCs and servers in the modern era.
-      </p>
-    </div>
+    <!-- Local stylesheet (keeps custom styles and comments) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
 
-    <!-- Card 4: 1985 -->
-    <div>
-      <h2>1985</h2>
-      <h3>386 Processor</h3>
-      <img src="img/4.jpg" alt="386 Processor" />
-      <p>
-        Intel introduces the 386 processor with 32-bit architecture, 
-        ushering in a new era of performance and multitasking for 
-        personal computers.
-      </p>
-    </div>
+    <!-- Header / Hero
+         Use Bootstrap container to make header responsive and neat -->
+    <header class="bg-primary text-white py-5">
+      <div class="container text-center">
+        <!-- Logo: kept small and responsive via CSS -->
+        <img src="img/intel-header-logo.svg" alt="Intel Logo" class="header-logo mb-3" />
 
-    <!-- Card 5: 2006 -->
-    <div>
-      <h2>2006</h2>
-      <h3>Peak GHG Emissions</h3>
-      <img src="img/img 6.jpg" alt="Peak GHG Emissions" />
-      <p>
-        This year marks Intel's highest annual greenhouse gas emissions 
-        for operations. Over subsequent years, Intel invests heavily in 
-        chemical abatement, renewable energy, and energy-efficient 
-        manufacturing to reverse this trend.
-      </p>
-    </div>
+        <!-- Main heading with an icon -->
+        <h1 class="h2 mb-2">
+          <i class="bi bi-globe2 me-2" aria-hidden="true"></i>
+          Sustainability Through the Ages
+        </h1>
 
-    <!-- Card 6: 2020 -->
-    <div>
-      <h2>2020</h2>
-      <h3>RISE Strategy</h3>
-      <img src="img/img 7.jpg" alt="RISE Strategy" />
-      <p>
-        Intel launches its RISE (Responsible, Inclusive, Sustainable, 
-        Enabling) strategy and 2030 goals, aiming to drive industry-wide 
-        progress on climate action, water stewardship, and waste reduction.
-      </p>
-    </div>
+        <!-- Subheading / Description -->
+        <p class="lead mx-auto" style="max-width:720px;">
+          Explore Intel's journey through time, discovering how our commitment
+          to innovation has shaped a more sustainable future for technology
+          and our planet.
+        </p>
+      </div>
+    </header>
 
-    <!-- Card 7: 2022 -->
-    <div>
-      <h2>2022</h2>
-      <h3>Net-Zero By 2040</h3>
-      <img src="img/img 8.jpg" alt="Net-Zero By 2040" />
-      <p>
-        Intel announces its commitment to achieve net-zero greenhouse 
-        gas emissions (Scope 1 and 2) across its global operations 
-        by 2040, building on years of environmental initiatives.
-      </p>
-    </div>
+    <!-- Timeline section
+         - Uses Bootstrap's grid (`row` + `col-`) for responsive layout
+         - The `.timeline-row` becomes horizontally scrollable on smaller screens
+         - `scroll-snap` is enabled so cards snap into view; RTL is supported via [dir="rtl"] rules
+    -->
+    <section class="timeline py-5">
+      <div class="container">
+        <!-- Row: Bootstrap flex row. We add `flex-nowrap` so on small screens it scrolls horizontally. -->
+        <div class="row timeline-row flex-nowrap overflow-auto gx-4">
 
-    <!-- Card 8: 2023 -->
-    <div>
-      <h2>2023</h2>
-      <h3>Renewable Electricity</h3>
-      <img src="img/img 9.jpeg" alt="Renewable Electricity" />
-      <p>
-        The company achieves 99% renewable electricity usage worldwide, 
-        helping to drastically lower carbon emissions and driving progress 
-        toward Intel's long-term sustainability goals.
-      </p>
-    </div>
+          <!-- Card 1: 1968 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/1.jpg" class="card-img-top" alt="Intel Founded" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">1968</h2>
+                <h3 class="h6">
+                  <i class="bi bi-person-fill me-2" aria-hidden="true"></i>
+                  Intel Founded
+                </h3>
+                <p class="card-text small text-muted">
+                  Robert Noyce and Gordon Moore rename the newly formed company to Intel Corporation.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
 
-    <!-- Card 9: 2024 -->
-    <div>
-      <h2>2024</h2>
-      <h3>Sustainability Summit</h3>
-      <img src="img/img 10.jpeg" alt="Sustainability Summit" />
-      <p>
-        Intel hosts its first Sustainability Summit, uniting suppliers, 
-        government officials, and industry leaders to collaborate on 
-        next-generation sustainable semiconductor manufacturing.
-      </p>
-    </div>
-  </section>
-  <p>Scroll to view timeline | Hover over cards to learn more!</p>
-</body>
+          <!-- Card 2: 1971 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/2.jpg" class="card-img-top" alt="First Microprocessor" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">1971</h2>
+                <h3 class="h6">
+                  <i class="bi bi-cpu-fill me-2" aria-hidden="true"></i>
+                  First Microprocessor
+                </h3>
+                <p class="card-text small text-muted">
+                  Intel debuts the 4004, the world's first commercial microprocessor.
+                </p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: 1978 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/3.jpg" class="card-img-top" alt="8086 Processor" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">1978</h2>
+                <h3 class="h6">
+                  <i class="bi bi-motherboard-fill me-2" aria-hidden="true"></i>
+                  8086 Processor
+                </h3>
+                <p class="card-text small text-muted">Launch of the 8086 processor, establishing the x86 architecture.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: 1985 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/4.jpg" class="card-img-top" alt="386 Processor" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">1985</h2>
+                <h3 class="h6">
+                  <i class="bi bi-speedometer2 me-2" aria-hidden="true"></i>
+                  386 Processor
+                </h3>
+                <p class="card-text small text-muted">Intel introduces the 386 processor with 32-bit architecture.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: 2006 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/img 6.jpg" class="card-img-top" alt="Peak GHG Emissions" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">2006</h2>
+                <h3 class="h6">
+                  <i class="bi bi-graph-up-arrow me-2" aria-hidden="true"></i>
+                  Peak GHG Emissions
+                </h3>
+                <p class="card-text small text-muted">This year marks Intel's highest annual greenhouse gas emissions for operations.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6: 2020 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/img 7.jpg" class="card-img-top" alt="RISE Strategy" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">2020</h2>
+                <h3 class="h6">
+                  <i class="bi bi-lightbulb-fill me-2" aria-hidden="true"></i>
+                  RISE Strategy
+                </h3>
+                <p class="card-text small text-muted">Intel launches its RISE strategy and 2030 goals to drive sustainable progress.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 7: 2022 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/img 8.jpg" class="card-img-top" alt="Net-Zero By 2040" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">2022</h2>
+                <h3 class="h6">
+                  <i class="bi bi-tree-fill me-2" aria-hidden="true"></i>
+                  Net-Zero By 2040
+                </h3>
+                <p class="card-text small text-muted">Intel commits to net-zero (Scope 1 & 2) for operations by 2040.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 8: 2023 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/img 9.jpeg" class="card-img-top" alt="Renewable Electricity" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">2023</h2>
+                <h3 class="h6">
+                  <i class="bi bi-lightning-fill me-2" aria-hidden="true"></i>
+                  Renewable Electricity
+                </h3>
+                <p class="card-text small text-muted">The company achieves 99% renewable electricity usage worldwide.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 9: 2024 -->
+          <article class="col-10 col-sm-8 col-md-6 col-lg-4 mb-4 timeline-card">
+            <div class="card h-100">
+              <img src="img/img 10.jpeg" class="card-img-top" alt="Sustainability Summit" />
+              <div class="card-body">
+                <h2 class="h5 text-primary mb-1">2024</h2>
+                <h3 class="h6">
+                  <i class="bi bi-people-fill me-2" aria-hidden="true"></i>
+                  Sustainability Summit
+                </h3>
+                <p class="card-text small text-muted">Intel hosts its Sustainability Summit to collaborate on sustainable manufacturing.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0">
+                <button class="btn btn-primary btn-learn">Learn More</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Small explanatory note. Kept outside the scrolling row so it remains readable. -->
+        <p class="text-center mt-4 text-muted small">Scroll to view timeline — hover or tap cards to learn more.</p>
+      </div>
+    </section>
+
+  </body>
 </html>
